@@ -1,0 +1,14 @@
+19: ''
+20: "\traw_nivel = max(op(R + '/sensor')['nivel'].eval(), S['sim'])"
+21: "\tbase = getattr(c.par, 'Basevacio', None)"
+22: '\tbase_val = base.eval() if base is not None else 0.18'
+23: '\tlleno = max(base_val + 0.1, c.par.Lleno.eval())'
+24: ''
+25: '\t# Nivel efectivo restando la base de vacio (0.0 cuando no hay agua)'
+26: "\tif S['sim'] > 0.001:"
+27: "\t\tu = S['sim']"
+28: '\telse:'
+29: '\t\tu = max(0.0, min(1.0, (raw_nivel - base_val) / max(0.05, lleno - base_val)))'
+30: ''
+31: '\tcrec = e.par.value0.eval()'
+32: '\tseco = e.par.value5.eval()'

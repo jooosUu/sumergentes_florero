@@ -1,0 +1,25 @@
+16: 	if getattr(c.par, 'Calibrarvacio', None) and c.par.Calibrarvacio.eval():
+17: 		c.par.Calibrarvacio = False
+18: 		c.par.Basevacio = op(R + '/sensor')['nivel'].eval()
+19: 
+20: 	raw_nivel = max(op(R + '/sensor')['nivel'].eval(), S['sim'])
+21: 	base = getattr(c.par, 'Basevacio', None)
+22: 	base_val = base.eval() if base is not None else 0.18
+23: 	lleno = max(base_val + 0.1, c.par.Lleno.eval())
+24: 
+25: 	# Nivel efectivo restando la base de vacio (0.0 cuando no hay agua)
+26: 	if S['sim'] > 0.001:
+27: 		u = S['sim']
+28: 	else:
+29: 		u = max(0.0, min(1.0, (raw_nivel - base_val) / max(0.05, lleno - base_val)))
+30: 
+31: 	crec = e.par.value0.eval()
+32: 	seco = e.par.value5.eval()
+33: 	pos = e.par.value8.eval()
+34: 	D = op(R + '/tracking_datos').module.datos()
+35: 	FC = (D['crece'] - 1.0) / (D['frames'] - 1.0)          # parte de la secuencia que es crecimiento (sin flores)
+36: 	vel_c = c.par.Velocidad.eval()
+37: 
+38: 	# Sensibilidad no lineal: poco agua genera un brote inmediato y visible
+39: 	sens = getattr(c.par, 'Sensibilidad', None)
+40: 	sens_val = sens.eval() if sens is not None else 2.0

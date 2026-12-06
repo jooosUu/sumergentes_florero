@@ -1,0 +1,8 @@
+TODO OK!
+Logica errors: 
+Velocidad: 2.2
+Sensibilidad: 2.0
+Basevacio: 0.18
+Lleno: 0.75
+Nivel efectivo: 0.0
+Crecimiento: 0.5021249651908875

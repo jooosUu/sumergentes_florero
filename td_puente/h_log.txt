@@ -1,0 +1,7 @@
+h_a pers=0 ten=0.00 boom=-1.00 etapa=0 rep=0.00 en=0.00
+h_b pers=1 ten=0.18 boom=-1.00 etapa=1 rep=0.00 en=0.22
+h_c pers=3 ten=0.70 boom=-1.00 etapa=3 rep=0.00 en=0.27
+h_d pers=4 ten=0.96 boom=2.25 etapa=4 rep=0.00 en=0.99
+h_e pers=6 ten=1.00 boom=8.70 etapa=4 rep=0.00 en=0.98
+h_f pers=6 ten=1.00 boom=13.22 etapa=4 rep=0.00 en=0.99
+h_g pers=1 ten=0.19 boom=-1.00 etapa=1 rep=0.80 en=0.28

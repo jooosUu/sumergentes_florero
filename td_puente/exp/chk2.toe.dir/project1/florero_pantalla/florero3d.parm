@@ -1,0 +1,7 @@
+?
+file 17 ﻿"G:/Otros ordenadores/Mi portátil/RESPALDO_PC/02_TouchDesigner/obra_de_arte_touchdesigner/render/florero.mov" "project.folder + '/render/florero.mov'"
+playmode 0 specify
+index 17 0 op('/project1/florero_pantalla/estado')['pos']
+indexunit 0 indices
+interp 0 on
+?

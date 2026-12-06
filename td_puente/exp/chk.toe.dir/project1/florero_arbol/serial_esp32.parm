@@ -1,0 +1,7 @@
+?
+active 17 on parent().op('controles').par.Usarserial.eval()
+port 17 "" parent().op('controles').par.Puerto.eval()
+baudrate 0 115200
+callbacks 0 serial_callbacks
+maxlines 0 20
+?

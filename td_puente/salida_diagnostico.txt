@@ -1,0 +1,7 @@
+OK - DIAGNOSTICO
+Velocidad: 2.2
+Sensibilidad: 2.0
+Basevacio: 0.18
+Lleno: 0.75
+Nivel u: 0.0
+Crecimiento: 0.0

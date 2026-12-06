@@ -1,0 +1,3 @@
+?
+opacity 17 1 "0.25 + 0.85 * op('/project1/florero_pantalla/estado')['tension']"
+?

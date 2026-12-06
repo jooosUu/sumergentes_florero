@@ -1,0 +1,16 @@
+?
+pages 1 Florero
+772804867 Congelar Congelar 1 1 0 0 1 1 1 2 0 "" "" Florero 0
+772804865 Velocidad Velocidad 1 1 0 0 1 1 4 2 0 "" "" Florero 1
+772804865 Sensibilidad "Sensibilidad al agua" 1 1 0 0.5 1 1 3.5 2 0 "" "" Florero 2
+772804865 Basevacio "Base de agua vacio (Tara)" 1 1 0 0 1 1 0.5 2 0 "" "" Florero 3
+772804869 Calibrarvacio "Tara florero vacio" 1 1 0 0 1 1 1 2 0 "" "" Florero 4
+772804865 Lleno "Nivel que cuenta como lleno" 1 1 0 0 1 1 1 2 0 "" "" Florero 5
+772804867 Tracking "Mostrar tracking" 1 1 0 0 1 1 1 2 0 "" "" Florero 6
+772804867 Hud "Mostrar panel de datos" 1 1 0 0 1 1 1 2 0 "" "" Florero 7
+772804868 Puerto "Puerto ESP32 (COM)" 1 1 0 0 1 1 1 2 0 "" "" Florero 8
+772804867 Usarserial "Leer ESP32" 1 1 0 0 1 1 1 2 0 "" "" Florero 9
+772804865 Encoger "Segundos sin agua antes de encoger" 1 1 0 0 1 1 300 2 0 "" "" Florero 10
+772804865 Encogerdur "Segundos que tarda en encogerse" 1 1 0 0 1 1 300 2 0 "" "" Florero 11
+772804865 Ahogo "Nivel de agua que ahoga al arbol" 1 1 0 0 1 1 4 2 0 "" "" Florero 12
+?

@@ -1,0 +1,14 @@
+?
+colorr 0 1
+colorg 17 1 "0.06 + op('/project1/florero_arbol/estado')['brillo'] * 0.35"
+colorb 17 1 "0.05 + op('/project1/florero_arbol/estado')['brillo'] * 0.3"
+colormapextendu 4096 repeat
+colormapextendv 4096 repeat
+colormapextendw 4096 repeat
+colormapfilter 4096 mipmaplinear
+colormapanisotropy 4096 off
+texturesamplingmode 4096 regular
+colormapcoord 4096 uv0
+colormapcoordattrib 4096 Tex
+colormapcoordinterp 4096 perspectivecorrect
+?

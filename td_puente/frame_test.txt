@@ -1,0 +1,5 @@
+onFrameStart ERROR:
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+  File "/project1/florero_arbol/logica", line 98, in onFrameStart
+NameError: name 'nivel' is not defined

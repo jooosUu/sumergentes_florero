@@ -1,0 +1,14 @@
+?
+colorr 17 1 "1.0 * (0.6 + 0.4 * math.sin(absTime.seconds * 2.2)) * max(0, 1 - op('/project1/florero_arbol/estado')['pos'] * 25)"
+colorg 17 1 "0.08 * (0.6 + 0.4 * math.sin(absTime.seconds * 2.2)) * max(0, 1 - op('/project1/florero_arbol/estado')['pos'] * 25)"
+colorb 17 1 "0.08 * (0.6 + 0.4 * math.sin(absTime.seconds * 2.2)) * max(0, 1 - op('/project1/florero_arbol/estado')['pos'] * 25)"
+colormapextendu 4096 repeat
+colormapextendv 4096 repeat
+colormapextendw 4096 repeat
+colormapfilter 4096 mipmaplinear
+colormapanisotropy 4096 off
+texturesamplingmode 4096 regular
+colormapcoord 4096 uv0
+colormapcoordattrib 4096 Tex
+colormapcoordinterp 4096 perspectivecorrect
+?

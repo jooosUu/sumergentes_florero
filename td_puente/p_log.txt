@@ -1,0 +1,8 @@
+p_a ten=0.00 boom=-1.00 rep=0.00 puesto=True
+p_b ten=0.17 boom=-1.00 rep=0.00 puesto=True
+p_c ten=0.71 boom=-1.00 rep=0.00 puesto=True
+p_d ten=0.71 boom=-1.00 rep=0.00 puesto=True
+p_e ten=0.71 boom=-1.00 rep=0.00 puesto=True
+p_f ten=0.56 boom=1.10 rep=0.00 puesto=False
+p_g ten=0.24 boom=-1.00 rep=0.87 puesto=True
+p_h ten=0.17 boom=-1.00 rep=0.44 puesto=True

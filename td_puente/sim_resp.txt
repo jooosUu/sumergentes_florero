@@ -1,0 +1,3 @@
+Nivel u: 0.0
+Crecimiento: 0.4363144636154175
+Posicion animacion: 0.0

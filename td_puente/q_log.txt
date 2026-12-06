@@ -1,0 +1,8 @@
+q_a ten=0.00 boom=-1.00 pos=1 rep=0.00
+q_b ten=0.68 boom=-1.00 pos=81 rep=0.00
+q_c ten=0.70 boom=-1.00 pos=83 rep=0.00
+q_d ten=0.71 boom=-1.00 pos=84 rep=0.00
+q_e ten=0.71 boom=-1.00 pos=85 rep=0.00
+q_f ten=0.50 boom=-1.00 pos=59 rep=0.00
+q_g ten=0.27 boom=-1.00 pos=32 rep=0.00
+q_h ten=0.17 boom=-1.00 pos=21 rep=0.00

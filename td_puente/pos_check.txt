@@ -1,0 +1,3 @@
+pos: 0.0
+moviefilein index: 0.0
+crec: 0.4363144636154175

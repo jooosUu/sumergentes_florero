@@ -1,0 +1,25 @@
+77: 	if S['fase'] == 'crece':
+78: 		grieta = min(1.0, max(0.0, (crec - 0.45) / 0.5))
+79: 		rompe = -1.0
+80: 	elif S['fase'] == 'roto':
+81: 		grieta = 1.0
+82: 		rompe = S['t']
+83: 	else:
+84: 		grieta = min(1.0, pos * 1.3)
+85: 		rompe = -1.0
+86: 
+87: 	d = max(0.0, crec - S['prev']) / dt
+88: 	S['prev'] = crec
+89: 	S['flash'] *= 0.93
+90: 	brillo = e.par.value2.eval()
+91: 	brillo += (min(1.0, d * 2.5 + S['flash'] * 2.0) - brillo) * min(1.0, dt * 6)
+92: 
+93: 	e.par.value0 = crec
+94: 	e.par.value1 = grieta
+95: 	e.par.value2 = brillo
+96: 	e.par.value5 = seco
+97: 	e.par.value6 = rompe
+98: 	e.par.value7 = nivel
+99: 	e.par.value8 = pos
+100: 	return
+101: 

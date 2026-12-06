@@ -1,0 +1,17 @@
+?
+instancing 0 on
+instanceop 0 /project1/florero_arbol/inst_grietas
+instancetx 0 tx
+instancety 0 ty
+instancetz 0 tz
+instancerz 0 rz
+instancesx 0 sx
+instancesy 0 sy
+instancesz 0 sz
+instancetexextendu 4096 repeat
+instancetexextendv 4096 repeat
+instancetexextendw 4096 repeat
+instancetexfilter 4096 mipmaplinear
+instancetexanisotropy 4096 off
+material 0 mat_grietas
+?

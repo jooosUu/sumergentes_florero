@@ -1,0 +1,11 @@
+TOP:switch
+tile 1100 -300 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	florero3d
+1 	florero3d_caida
+2 	florero3d_espiral
+}
+color 0.67 0.67 0.67 
+end

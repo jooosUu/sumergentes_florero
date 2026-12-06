@@ -1,0 +1,74 @@
+import numpy as np
+R = '__R__'
+W, H = __W__, __H__
+def perfil(y):
+	# y: 0 (boca) .. 1 (base). semi-ancho relativo a la altura del jarron (forma de la foto: cuello recto + cuerpo)
+	w = np.where(y < 0.36, 0.145, 0.0)
+	t = np.clip((y - 0.36) / 0.16, 0, 1)
+	hombro = 0.145 + (0.265 - 0.145) * (t * t * (3 - 2 * t))
+	w = np.where((y >= 0.36) & (y < 0.52), hombro, w)
+	cuerpo = 0.265 - 0.02 * np.clip((y - 0.52) / 0.48, 0, 1)
+	w = np.where((y >= 0.52) & (y <= 1.0), cuerpo, w)
+	base = np.clip((y - 0.94) / 0.06, 0, 1)
+	w = w * (1 - 0.18 * base ** 2)
+	return w
+MEM = {'m': None}
+def mascara_kinect(c):
+	# silueta real del jarron (vista por el Kinect) llevada al proyector con la calibracion (calib_proy.py)
+	modo = c.par.Mapeo.eval() if hasattr(c.par, 'Mapeo') else 'auto'
+	if modo == 'manual':
+		return None                                   # manual: silueta dibujada con Vx, Vy, Vesc, Vrot
+	Rop = op(R)
+	if modo == 'escaneo':
+		# silueta exacta medida con luz estructurada (escanear_jarron.py), fija en pixeles del proyector
+		poly = Rop.fetch('sil_escaneo', None)
+		if poly is None:
+			return None
+	else:
+		if c.par.Fuente.eval() != 'kinect':
+			return None
+		M = Rop.fetch('cal_M', None)
+		poly = op(R + '/logica').module.S.get('poly')
+		if M is None or poly is None:
+			return None
+	import cv2
+	pts = np.array(poly, np.float64)
+	if hasattr(c.par, 'Mx'):
+		cen = pts.mean(0)
+		pts = cen + (pts - cen) * c.par.Mesc.eval() + np.array([c.par.Mx.eval(), c.par.My.eval()])
+	m = np.zeros((H, W), np.float32)
+	cv2.fillPoly(m, [np.round(pts).astype(np.int32)], 1.0, cv2.LINE_AA)
+	b = int(round(c.par.Mborde.eval())) if hasattr(c.par, 'Mborde') else 0
+	if b != 0:
+		k = np.ones((2 * abs(b) + 1, 2 * abs(b) + 1), np.uint8)
+		m = cv2.dilate(m, k) if b > 0 else cv2.erode(m, k)
+	m = cv2.GaussianBlur(m, (0, 0), 1.5)
+	if MEM['m'] is not None:
+		m = MEM['m'] + (m - MEM['m']) * 0.35       # suaviza el temblor del sensor
+	MEM['m'] = m
+	return m
+def onCook(scriptOp):
+	c = op(R + '/controles')
+	mk = mascara_kinect(c)
+	if mk is not None:
+		img = np.zeros((H, W, 4), np.float32)
+		img[..., 0] = mk; img[..., 1] = mk; img[..., 2] = mk; img[..., 3] = 1.0
+		scriptOp.copyNumpyArray(img)   # ya viene en orden de TD (fila 0 = abajo)
+		return
+	cx, cy, esc, rot = c.par.Vx.eval(), c.par.Vy.eval(), c.par.Vesc.eval(), c.par.Vrot.eval()
+	ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+	u = (xs / W - 0.5) * (W / H)                      # coordenadas con aspecto correcto
+	v = 0.5 - ys / H
+	ux, uy = u - (cx - 0.5) * (W / H), v - (cy - 0.5)
+	a = np.deg2rad(rot)
+	rx, ry = ux * np.cos(a) + uy * np.sin(a), -ux * np.sin(a) + uy * np.cos(a)
+	yy = (0.5 - ry / esc)                             # 0 en la boca, 1 en la base
+	w = perfil(np.clip(yy, 0, 1)) * esc
+	dentro = (yy >= 0) & (yy <= 1)
+	d = w - np.abs(rx)                                # distancia horizontal al borde
+	borde = np.where(dentro, d, -1.0)
+	m = np.clip(borde * H / 1.6 + 0.5, 0, 1).astype(np.float32)
+	img = np.zeros((H, W, 4), np.float32)
+	img[..., 0] = m; img[..., 1] = m; img[..., 2] = m; img[..., 3] = 1.0
+	scriptOp.copyNumpyArray(np.ascontiguousarray(img[::-1], dtype=np.float32))
+	return

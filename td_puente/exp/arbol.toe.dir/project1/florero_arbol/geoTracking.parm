@@ -1,0 +1,8 @@
+?
+instancetexextendu 4096 repeat
+instancetexextendv 4096 repeat
+instancetexextendw 4096 repeat
+instancetexfilter 4096 mipmaplinear
+instancetexanisotropy 4096 off
+material 0 mat_tracking
+?

@@ -1,0 +1,75 @@
+def sensores_kinect(c):
+	k = op(R + '/kinect')
+	arr = k.numpyArray()
+	if arr is None:
+		return False, 0.0, 0.0
+	a = arr[..., 0].astype(np.float32)
+	if a.shape != (424, 512):
+		# el Kinect esta en otro modo (color / nube de puntos, p.ej. calibrando): no tocar la referencia
+		return S['area'] > 0.3, S['pub'], S['mov']
+	if S['prev'] is not None and S['prev'].shape != a.shape:
+		S['prev'] = None
+	if S['ref'] is None or S['ref'].shape != a.shape:
+		S['ref'] = a.copy()
+	h, w = a.shape
+	x0, y0 = c.par.Roix.eval(), c.par.Roiy.eval()
+	rw, rh = c.par.Roiw.eval(), c.par.Roih.eval()
+	i0, i1 = int((y0 - rh / 2) * h), int((y0 + rh / 2) * h)
+	j0, j1 = int((x0 - rw / 2) * w), int((x0 + rw / 2) * w)
+	i0, j0 = max(0, i0), max(0, j0); i1, j1 = min(h, i1), min(w, j1)
+	thr = c.par.Umbral.eval()
+	dif = np.abs(a - S['ref'])
+	area = float((dif[i0:i1, j0:j1] > thr).mean()) if i1 > i0 and j1 > j0 else 0.0
+	mask = np.ones_like(dif, bool); mask[i0:i1, j0:j1] = False
+	def limpio(m):
+		# quita el granizo del sensor: solo cuentan bloques de 4x4 casi llenos
+		hh, ww = h // 4 * 4, w // 4 * 4
+		b = m[:hh, :ww].reshape(hh // 4, 4, ww // 4, 4).mean(axis=(1, 3)) > 0.7
+		out = np.zeros_like(m)
+		out[:hh, :ww] = np.repeat(np.repeat(b, 4, 0), 4, 1)
+		return out
+	valido = (a > 0) & (S['ref'] > 0)
+	pub = float(limpio((dif > thr) & valido)[mask].mean())
+	mov = 0.0
+	if S['prev'] is not None:
+		vm = (a > 0) & (S['prev'] > 0)
+		mov = float(min(1.0, limpio((np.abs(a - S['prev']) > thr) & vm)[mask].mean() / 0.04))
+	S['prev'] = a
+	S['area'] = area
+	if area > 0.3:
+		silueta(a, dif > thr, i0, i1, j0, j1)
+	op(R + '/mascara_jarron').cook(force=True)
+	return area > 0.3, pub, mov
+
+def silueta(a, cambio, i0, i1, j0, j1):
+	# contorno del jarron en la imagen de profundidad -> poligono en pixeles de la salida
+	import cv2
+	Rop = op(R)
+	M = Rop.fetch('cal_M', None); rayos = Rop.fetch('cal_rayos', None); esc = Rop.fetch('cal_escala', None)
+	if M is None or rayos is None or esc is None:
+		return
+	h, w = a.shape
+	# zona un poco mas grande que la ROI, para no cortar el jarron
+	mi, mj = (i1 - i0) // 3, (j1 - j0) // 3
+	I0, I1, J0, J1 = max(0, i0 - mi), min(h, i1 + mi), max(0, j0 - mj), min(w, j1 + mj)
+	sil = np.zeros((h, w), np.uint8)
+	sil[I0:I1, J0:J1] = (cambio[I0:I1, J0:J1] & (a[I0:I1, J0:J1] > 0)).astype(np.uint8)
+	sil = cv2.morphologyEx(sil, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+	n, lab, stats, _ = cv2.connectedComponentsWithStats(sil, 8)
+	if n < 2:
+		return
+	k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+	if stats[k, cv2.CC_STAT_AREA] < 80:
+		return
+	comp = (lab == k).astype(np.uint8)
+	comp = cv2.morphologyEx(comp, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+	cs, _ = cv2.findContours(comp, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+	if not cs:
+		return
+	ct = max(cs, key=cv2.contourArea)[:, 0, :]            # (x=j, y=i)
+	Z0 = float(np.median(a[comp > 0])) * esc            # metros, el jarron como un plano
+	jj = np.clip(ct[:, 0], 0, w - 1); ii = np.clip(ct[:, 1], 0, h - 1)
+	X = np.stack([rayos[ii, jj, 0] * Z0, rayos[ii, jj, 1] * Z0, np.full(len(ct), Z0), np.ones(len(ct))], 1)
+	q = X @ np.array(M).T
+	S['poly'] = q[:, :2] / q[:, 2:3]
+

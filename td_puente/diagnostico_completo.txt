@@ -1,0 +1,11 @@
+Estado general:
+Velocidad: 2.2
+Sensibilidad: 2.0
+Basevacio: 0.18
+Lleno: 0.75
+Serial activo: True (puerto: COM5)
+Sensor raw: 0.029999999329447746
+Nivel efectivo (u): 0.0
+Crecimiento (crec): 0.0
+Posicion anim (pos): 0.0
+Fase: crece

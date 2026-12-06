@@ -1,0 +1,8 @@
+ERRORES EN LOGICA: 
+Velocidad: 2.2
+Sensibilidad: 2.0
+Basevacio: 0.18
+Lleno: 0.75
+crec: 0.008843740448355675
+pos: 0.0
+nivel efectivo u: 0.0

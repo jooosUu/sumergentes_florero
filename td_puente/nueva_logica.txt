@@ -1,0 +1,174 @@
+import math
+import numpy as np
+R = '__R__'
+S = {'ten': 0.0, 'boom': -1.0, 'fade': 0.0, 'presente': False, 'j_prev': 0, 'rep': 0.0, 'pre_t': 0.0, 'ref': None, 'prev': None,
+     'pub': 0.0, 'mov': 0.0, 'area': 0.0, 'boomed': False, 'ult_boom': -99.0}
+
+def sensores_sim(c):
+	k = op(R + '/teclado')
+	v = [k[i].eval() if i < k.numChans else 0 for i in range(4)]
+	j = v[3] > 0.5
+	if j and not S['j_prev']:
+		S['presente_sim'] = not S.get('presente_sim', True)
+	S['j_prev'] = int(j)
+	pub = 0.0
+	if v[0] > 0.5: pub = 0.12
+	if v[1] > 0.5: pub = 0.3
+	mov = 0.9 if v[2] > 0.5 else 0.0
+	return S.get('presente_sim', True), pub, mov
+
+def calibrar(arr):
+	S['ref'] = arr.copy()
+	op(R).store('cal_ref', S['ref'])          # queda guardada en el .toe
+
+def sensores_kinect(c):
+	k = op(R + '/kinect')
+	arr = k.numpyArray()
+	if arr is None:
+		return False, 0.0, 0.0
+	a = arr[..., 0].astype(np.float32)
+	if a.shape != (424, 512):
+		# el Kinect esta en otro modo (color / nube de puntos, p.ej. calibrando): no tocar la referencia
+		return S['area'] > 0.3, S['pub'], S['mov']
+	if S['prev'] is not None and S['prev'].shape != a.shape:
+		S['prev'] = None
+	if S['ref'] is None:
+		guardada = op(R).fetch('cal_ref', None)   # base vacia guardada en el proyecto
+		if guardada is not None and guardada.shape == a.shape:
+			S['ref'] = guardada.astype(np.float32)
+	if S['ref'] is None or S['ref'].shape != a.shape:
+		S['ref'] = a.copy()
+	h, w = a.shape
+	x0, y0 = c.par.Roix.eval(), c.par.Roiy.eval()
+	rw, rh = c.par.Roiw.eval(), c.par.Roih.eval()
+	i0, i1 = int((y0 - rh / 2) * h), int((y0 + rh / 2) * h)
+	j0, j1 = int((x0 - rw / 2) * w), int((x0 + rw / 2) * w)
+	i0, j0 = max(0, i0), max(0, j0); i1, j1 = min(h, i1), min(w, j1)
+	thr = c.par.Umbral.eval()
+	dif = np.abs(a - S['ref'])
+	area = float((dif[i0:i1, j0:j1] > thr).mean()) if i1 > i0 and j1 > j0 else 0.0
+	jz = op(R).fetch('jarron_z', None); esc_ = op(R).fetch('cal_escala', None)
+	if jz is not None and esc_ is not None and i1 > i0 and j1 > j0:
+		# presencia por profundidad (no necesita base vacia): hay algo a la distancia del jarron en su zona
+		area = float((np.abs(a[i0:i1, j0:j1] * esc_ - jz) < 0.06).mean())
+	mask = np.ones_like(dif, bool); mask[i0:i1, j0:j1] = False
+	def limpio(m):
+		# quita el granizo del sensor: solo cuentan bloques de 4x4 casi llenos
+		hh, ww = h // 4 * 4, w // 4 * 4
+		b = m[:hh, :ww].reshape(hh // 4, 4, ww // 4, 4).mean(axis=(1, 3)) > 0.7
+		out = np.zeros_like(m)
+		out[:hh, :ww] = np.repeat(np.repeat(b, 4, 0), 4, 1)
+		return out
+	valido = (a > 0) & (S['ref'] > 0)
+	pub = float(limpio((dif > thr) & valido)[mask].mean())
+	mov = 0.0
+	if S['prev'] is not None:
+		vm = (a > 0) & (S['prev'] > 0)
+		mov = float(min(1.0, limpio((np.abs(a - S['prev']) > thr) & vm)[mask].mean() / 0.04))
+	S['prev'] = a
+	S['area'] = area
+	if area > 0.3:
+		silueta(a, dif > thr, i0, i1, j0, j1)
+	op(R + '/mascara_jarron').cook(force=True)
+	return area > 0.3, pub, mov
+
+def silueta(a, cambio, i0, i1, j0, j1):
+	# contorno del jarron en la imagen de profundidad -> poligono en pixeles de la salida
+	import cv2
+	Rop = op(R)
+	M = Rop.fetch('cal_M', None); rayos = Rop.fetch('cal_rayos', None); esc = Rop.fetch('cal_escala', None)
+	if M is None or rayos is None or esc is None:
+		return
+	h, w = a.shape
+	# zona un poco mas grande que la ROI, para no cortar el jarron
+	mi, mj = (i1 - i0) // 3, (j1 - j0) // 3
+	I0, I1, J0, J1 = max(0, i0 - mi), min(h, i1 + mi), max(0, j0 - mj), min(w, j1 + mj)
+	sil = np.zeros((h, w), np.uint8)
+	sil[I0:I1, J0:J1] = (cambio[I0:I1, J0:J1] & (a[I0:I1, J0:J1] > 0)).astype(np.uint8)
+	sil = cv2.morphologyEx(sil, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+	n, lab, stats, _ = cv2.connectedComponentsWithStats(sil, 8)
+	if n < 2:
+		return
+	k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+	if stats[k, cv2.CC_STAT_AREA] < 80:
+		return
+	comp = (lab == k).astype(np.uint8)
+	comp = cv2.morphologyEx(comp, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+	cs, _ = cv2.findContours(comp, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+	if not cs:
+		return
+	ct = max(cs, key=cv2.contourArea)[:, 0, :]            # (x=j, y=i)
+	Z0 = float(np.median(a[comp > 0])) * esc            # metros, el jarron como un plano
+	jj = np.clip(ct[:, 0], 0, w - 1); ii = np.clip(ct[:, 1], 0, h - 1)
+	X = np.stack([rayos[ii, jj, 0] * Z0, rayos[ii, jj, 1] * Z0, np.full(len(ct), Z0), np.ones(len(ct))], 1)
+	q = X @ np.array(M).T
+	S['poly'] = q[:, :2] / q[:, 2:3]
+
+def onFrameStart(frame):
+	c = op(R + '/controles')
+	e = op(R + '/estado')
+	if hasattr(c.par, 'Mprueba'):   # (si esta calibrando, salida apunta a 'patron' y no se toca)
+		sal = op(R + '/salida'); quiere = op(R + '/mascara_jarron') if c.par.Mprueba.eval() else op(R + '/con_hud')
+		if sal.inputs and sal.inputs[0] != quiere and sal.inputs[0].name in ('mascara_jarron', 'con_hud'):
+			sal.inputConnectors[0].connect(quiere)
+	if c.par.Calibrar.eval():
+		c.par.Calibrar = False
+		try:
+			calibrar(op(R + '/kinect').numpyArray()[..., 0].astype(np.float32))
+		except Exception:
+			pass
+	dt = min(0.1, max(0.001, absTime.stepSeconds))
+	quiere_kinect = c.par.Fuente.eval() == 'kinect'
+	kt = op(R + '/kinect')
+	if kt.par.active.eval() != quiere_kinect:
+		kt.par.active = quiere_kinect
+		S['ref'] = None; S['prev'] = None
+	try:
+		if quiere_kinect:
+			presente, pub, mov = sensores_kinect(c)
+		else:
+			presente, pub, mov = sensores_sim(c)
+	except Exception:
+		presente, pub, mov = False, 0.0, 0.0
+	# el jarron debe estar quieto ~1 s para contar como "puesto"
+	S['pre_t'] = S['pre_t'] + dt if presente else 0.0
+	puesto = S['pre_t'] > 1.0
+	S['fade'] += ((1.0 if puesto else 0.0) - S['fade']) * min(1.0, dt * 2.5)
+	S['pub'] += (pub - S['pub']) * min(1.0, dt * 6)
+	S['mov'] += (mov - S['mov']) * min(1.0, dt * 6)
+
+	p = min(1.0, S['pub'] / 0.25)
+	objetivo = min(1.0, 0.65 * p + 0.5 * S['mov'] * (1.0 if p > 0.05 else 0.0)) if puesto else 0.0
+	sube = c.par.Subida.eval(); baja = c.par.Bajada.eval()
+	if objetivo > S['ten']:
+		S['ten'] = min(objetivo, S['ten'] + sube * dt)
+	else:
+		S['ten'] = max(objetivo, S['ten'] - baja * dt)
+
+	# sufrimiento: estalla
+	if S['boom'] < 0 and S['ten'] >= 0.97 and puesto:
+		S['boom'] = 0.0
+		S['ult_boom'] = absTime.seconds
+	if S['boom'] >= 0:
+		S['boom'] += dt
+		if S['ten'] < 0.55 and S['boom'] > 3.0:       # se calmaron: se repara
+			S['boom'] = -1.0
+			S['rep'] = 1.0
+	if S['rep'] > 0:
+		S['rep'] = max(0.0, S['rep'] - dt * 0.12) if S['ten'] < 0.3 else S['rep']
+		if S['ten'] > 0.55:
+			S['rep'] = 0.0
+	if not puesto:
+		S['boom'] = -1.0; S['rep'] = 0.0
+
+	etapa = 0
+	if puesto:
+		t_ = S['ten']
+		etapa = 1 if t_ > 0.08 else 0
+		etapa = 2 if t_ > 0.3 else etapa
+		etapa = 3 if t_ > 0.6 else etapa
+		etapa = 4 if S['boom'] >= 0 else etapa
+	e.par.value0 = S['ten']; e.par.value1 = S['boom']; e.par.value2 = S['fade']
+	e.par.value3 = 0.0 if puesto else 1.0
+	e.par.value4 = S['rep']; e.par.value5 = float(etapa); e.par.value6 = S['pub']; e.par.value7 = S['mov']
+	return

@@ -1,0 +1,8 @@
+?
+colorr 17 1 "1 + 0.2 * op('/project1/florero_pantalla/estado')['tension'] + 0.1 * op('/project1/florero_pantalla/estado')['rep']"
+colorg 17 1 "1 - 0.25 * op('/project1/florero_pantalla/estado')['tension'] + 0.0 * op('/project1/florero_pantalla/estado')['rep']"
+colorb 17 1 "1 - 0.3 * op('/project1/florero_pantalla/estado')['tension'] - 0.35 * op('/project1/florero_pantalla/estado')['rep']"
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+?

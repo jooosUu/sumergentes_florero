@@ -1,0 +1,6 @@
+COMP:base
+v 471.639 541.247 0.21294
+tile 0 0 160 130
+flags =  picked on current on parlanguage 0
+color 0.67 0.67 0.67 
+end

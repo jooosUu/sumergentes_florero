@@ -1,0 +1,10 @@
+def agregar_ajuste_fino(ctrl):
+	# ajuste fino del mapping automatico (silueta del Kinect), en pixeles de la salida 1280x720
+	if hasattr(ctrl.par, 'Mx'):
+		return
+	pg = ctrl.appendCustomPage('Ajuste fino')
+	for n, lab, val, lo, hi in [('Mx', 'Mover X (px)', 0.0, -60, 60), ('My', 'Mover Y (px)', 0.0, -60, 60),
+	                            ('Mesc', 'Escala', 1.0, 0.85, 1.15), ('Mborde', 'Encoger(-)/Engordar(+) borde (px)', 0.0, -12, 12)]:
+		q = pg.appendFloat(n, label=lab)[0]; q.val = val; q.normMin = lo; q.normMax = hi
+	pg.appendToggle('Mprueba', label='Proyectar mascara en blanco (para ajustar)')[0].val = False
+

@@ -1,0 +1,10 @@
+TOP:add
+tile 1800 -900 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	con_efectos
+1 	bloom
+}
+color 0.67 0.67 0.67 
+end

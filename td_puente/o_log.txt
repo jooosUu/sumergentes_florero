@@ -1,0 +1,4 @@
+o_b pers=1.0 ten=0.17 boom=-1.00 etapa=1 rep=0.00
+o_c pers=3.0 ten=0.73 boom=-1.00 etapa=3 rep=0.00
+o_d pers=5.0 ten=1.00 boom=0.82 etapa=4 rep=0.00
+o_e pers=6.0 ten=1.00 boom=7.42 etapa=4 rep=0.00

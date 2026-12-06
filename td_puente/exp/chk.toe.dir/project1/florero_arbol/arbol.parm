@@ -1,0 +1,8 @@
+?
+file 17 "parent().par.Carpeta.eval() + '/render/arbol.mov'" "parent().par.Carpeta.eval() + '/render/arbol.mov'"
+playmode 0 specify
+index 17 0 "op('/project1/florero_arbol/estado')['pos'] * 359"
+indexunit 0 indices
+interp 0 on
+prereadframes 0 1
+?

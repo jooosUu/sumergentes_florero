@@ -1,0 +1,9 @@
+TOP:transform
+tile 1600 -1500 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	render_relleno
+}
+color 0.67 0.67 0.67 
+end

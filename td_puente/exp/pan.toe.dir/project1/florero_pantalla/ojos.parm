@@ -1,0 +1,17 @@
+?
+pixeldat 0 shader
+computedat 0 ojos_compute
+vec0name 0 uState
+vec0valuex 17 0.5 op('/project1/florero_pantalla/estado')['tension']
+vec0valuey 17 0 op('/project1/florero_pantalla/estado')['boom']
+vec0valuez 17 0 op('/project1/florero_pantalla/estado')['rep']
+vec0valuew 17 0 op('/project1/florero_pantalla/estado')['personas']
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+vec1name 0 uMisc
+vec1valuex 17 1 absTime.seconds
+vec1valuey 0 1.77778
+vec1valuez 17 1 op('/project1/florero_pantalla/estado')['energia']
+vec1valuew 17 1 op('/project1/florero_pantalla/estado')['cercania']
+?

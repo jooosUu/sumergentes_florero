@@ -1,0 +1,8 @@
+?
+colorr 17 1 "1 - op('/project1/florero_arbol/estado')['seco'] * 0.25"
+colorg 17 1 "1 - op('/project1/florero_arbol/estado')['seco'] * 0.5"
+colorb 17 1 "1 - op('/project1/florero_arbol/estado')['seco'] * 0.75"
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+?

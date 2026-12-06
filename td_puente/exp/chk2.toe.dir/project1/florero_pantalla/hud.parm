@@ -1,0 +1,15 @@
+?
+text 17 derivative op('/project1/florero_pantalla/hud_texto').text
+font 0 "Courier New"
+fontsizex 0 15
+fontsizey 0 15
+positionx 0 36
+positiony 0 30
+alignx 0 left
+aligny 0 bottom
+fontalpha 17 1 "parent().op('controles').par.Hud.eval() * 0.55"
+outputresolution 0 custom
+resolutionw 0 1280
+resolutionh 0 720
+resmult 0 off
+?

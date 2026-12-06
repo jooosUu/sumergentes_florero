@@ -1,0 +1,6 @@
+COMP:container
+v 815.096 259.872 0.444371
+tile 200 100 400 244
+flags =  picked on current on viewer 1 activate on render on display on parlanguage 0
+color 0.56 0.56 0.56 
+end

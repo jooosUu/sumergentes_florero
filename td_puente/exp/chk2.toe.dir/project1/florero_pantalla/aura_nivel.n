@@ -1,0 +1,9 @@
+TOP:level
+tile 1800 -150 130 90
+flags =  parlanguage 0
+inputs
+{
+0 	aura_grande
+}
+color 0.67 0.67 0.67 
+end

@@ -1,0 +1,34 @@
+
+RESP # vacio calibrado
+vacio calibrado
+1s nivel=0,010
+2s nivel=0,010
+3s nivel=0,010
+4s nivel=0,010
+5s nivel=0,010
+6s nivel=0,010
+7s nivel=0,010
+8s nivel=0,010
+9s nivel=0,010
+10s nivel=0,009
+12s nivel=0,008
+13s nivel=0,004
+14s nivel=0,001
+15s nivel=0,000
+16s nivel=0,000
+17s nivel=0,000
+18s nivel=0,000
+19s nivel=0,002
+20s nivel=0,010
+21s nivel=0,001
+22s nivel=0,000
+23s nivel=0,000
+24s nivel=0,059
+25s nivel=0,280
+26s nivel=0,297
+27s nivel=0,301
+28s nivel=0,300
+29s nivel=0,297
+RESP # lleno calibrado
+LLENO calibrado con nivel ~0,297
+FIN

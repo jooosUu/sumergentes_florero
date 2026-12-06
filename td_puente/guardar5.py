@@ -1,0 +1,5 @@
+def _guardar():
+	op('/project1/puente_claude').destroy()
+	project.save('G:/Otros ordenadores/Mi portátil/RESPALDO_PC/02_TouchDesigner/obra_de_arte_touchdesigner/florero_arbol.toe')
+run("args[0]()", _guardar, delayFrames=5)
+open('C:/td_puente/q_out.txt', 'w').write('guardando')

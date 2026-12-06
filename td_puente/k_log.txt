@@ -1,0 +1,7 @@
+k_a ten=0.00 boom=-1.00 etapa=0 rep=0.00 fade=0.00
+k_b ten=0.00 boom=-1.00 etapa=0 rep=0.00 fade=0.92
+k_c ten=0.26 boom=-1.00 etapa=1 rep=0.00 fade=1.00
+k_d ten=0.95 boom=-1.00 etapa=3 rep=0.00 fade=1.00
+k_e ten=1.00 boom=5.37 etapa=4 rep=0.00 fade=1.00
+k_f ten=1.00 boom=12.37 etapa=4 rep=0.00 fade=1.00
+k_g ten=0.16 boom=-1.00 etapa=1 rep=0.86 fade=1.00

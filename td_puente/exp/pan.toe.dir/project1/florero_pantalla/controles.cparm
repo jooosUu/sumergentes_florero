@@ -1,0 +1,16 @@
+?
+pages 1 Ojos
+772804879 Fuente Fuente 1 1 0 0 1 1 1 2 0 "" "" Ojos 4097 2 simulado "Simulado (teclado)" kinect "Kinect v2" 0
+772804865 Alcancex "Kinect: alcance horizontal (m)" 1 1 0 0.3 1 1 3 2 0 "" "" Ojos 1
+772804865 Ymin "Kinect: altura minima de la cabeza (m)" 1 1 0 -2 1 1 1 2 0 "" "" Ojos 2
+772804865 Ymax "Kinect: altura maxima de la cabeza (m)" 1 1 0 -1 1 1 2 2 0 "" "" Ojos 3
+772804865 Subida "Velocidad de subida de la tension" 1 1 0 0.02 1 1 2 2 0 "" "" Ojos 4
+772804865 Bajada "Velocidad de bajada de la tension" 1 1 0 0.01 1 1 1 2 0 "" "" Ojos 5
+772804867 Hud "Mostrar panel de datos" 1 1 0 0 1 1 1 2 0 "" "" Ojos 6
+772804869 Calibrar "Calibrar base vacia (sin el florero)" 1 1 0 0 1 1 1 2 0 "" "" Ojos 7
+772804865 Umbral "Umbral de cambio de profundidad" 1 1 0 0.002 1 1 0.2 2 0 "" "" Ojos 8
+772804865 Roix "Zona del florero real: centro X" 1 1 0 0 1 1 1 2 0 "" "" Ojos 9
+772804865 Roiy "Zona del florero real: centro Y" 1 1 0 0 1 1 1 2 0 "" "" Ojos 10
+772804865 Roiw "Zona del florero real: ancho" 1 1 0 0.02 1 1 1 2 0 "" "" Ojos 11
+772804865 Roih "Zona del florero real: alto" 1 1 0 0.02 1 1 1 2 0 "" "" Ojos 12
+?

@@ -1,0 +1,4 @@
+?
+blacklevel 0 0.5
+brightness1 17 1 "0.35 + op('/project1/florero_arbol/estado')['brillo'] * 1.2"
+?

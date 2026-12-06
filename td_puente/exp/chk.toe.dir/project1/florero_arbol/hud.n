@@ -1,0 +1,5 @@
+TOP:text
+tile 1400 -2400 130 90
+flags =  parlanguage 0
+color 0.67 0.67 0.67 
+end
